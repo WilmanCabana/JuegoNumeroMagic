@@ -1,0 +1,300 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+}
+
+/*Cuerpo de la página*/
+body{
+    background: url('/JuegoNumeroMagic/assets/img/diggie.jpg');
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/*Container de todos los elementos*/
+#game-container{
+    background: rgba(26, 26, 26, 0.2);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(76, 201, 240, 0.50);
+    backdrop-filter: blur(10px);
+    border: 2px solid #4cc9f0;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/*Movimiento hacia arriba de la card con todos los elementos*/
+#game-container:hover{
+    transform: translateY(-5px);
+}
+
+/*Nombre del juego*/
+#title{
+    font-family: 'Press Start 2P', cursive;
+    color: #4cc9f0;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+    text-shadow: 4px 4px 0 #f72525;
+    letter-spacing: 1px;
+}
+
+/*Breve descripción */
+#subtitle{
+    color: #f72525;
+    margin-bottom: 30px;
+    font-size: 1.4em;
+}
+
+/*Grid de info intentos actuales y restantes*/
+.game-info{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+ /*Card intentos actuales y restantes*/
+.info-card{
+    background: linear-gradient(145deg, #f7fafc, #edf2f7);
+    padding: 15px;
+    border: #4cc9f0 solid 2px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/*Texto intentos actuales y restantes*/
+.info-label{
+    font-size: 1em;
+    color: #f72525;
+    margin-bottom: 5px;
+}
+
+/*Valor/número intentos actuales y restantes*/
+.info-value{
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4cc9f0;
+}
+
+/*Container de entrada de números y btn enviar*/
+.input-section{
+    margin-bottom: 30px;
+}
+
+/*Entrada de números*/
+.number-input{
+    width: 250px;
+    height: 60px;
+    border: 3px solid #4cc9f0;
+    border-radius: 15px;
+    font-size: 1.8em;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+/*Estado cuando se encuentra en entrada de números*/
+.number-input:focus{
+    outline: none;
+    border-color: #f72525;
+    box-shadow: 0 0 20px rgba(234, 102, 102, 0.3);
+    transform: scale(1.05);
+}
+
+/*Estado cuando entrada de números está desactivado*/
+.number-input:disabled{
+    background-color: #f7fafc;
+    color: #a0aec0;
+    cursor: not-allowed;
+}
+
+/*Btn enviar*/
+.submit-btn{
+    background: linear-gradient(45deg, #667eea, #4cc9f0);
+    color: #ffffff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:hover:not(:disabled){
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+}
+
+/*Btn enviar desactivado*/
+.submit-btn:disabled{
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/*+++++++++++++++++++++ Footer +++++++++++++++++++++*/
+/*Texto de ingresar número para comenzar*/
+.feedback{
+    margin: 3px 0;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.4em;
+    font-weight: bold;
+    min-height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+    color: #4cc9f0;
+}
+
+/*Exitoso*/
+.feedback.success{
+    background: linear-gradient(45deg, #48bb78, #38a169);
+    color: #ffffff;
+    animation: pulse 2s infinite;
+}
+
+/*Error*/
+.feedback.error{
+    background: linear-gradient(45deg, #f56565, #e53e3e);
+    color: #ffffff;
+}
+
+/*Información*/
+.feedback.info{
+    background: linear-gradient(45deg, #4299e1, #3182ce);
+    color: #ffffff;
+}
+
+/*Juego finalizado*/
+.feedback.game-over{
+    background: linear-gradient(45deg, #ed8936, #dd6b20);
+    color: #ffffff;
+}
+
+@keyframes pulse{
+    0%{transform: scale(1);}
+    50%{transform: scale(1.05);}
+    100%{transform: scale(1);}
+}
+
+/*Container de intentos (Historial de números)*/
+.attempts-history{
+    background: #f7fafc;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 2px solid #e2e8f0;
+}
+
+/*Texto números intentados*/
+.attempts-title{
+    color: #f72525;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/*Lista de números intentados*/
+.attempts-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+/*Diseño de items de los números*/
+.attempt-item{
+    background: linear-gradient(45deg, #667eea, #4cc9f0);
+    color: #ffffff;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9em;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+/*Btn jugar de nuevo | reiniciar*/
+.play-again-btn{
+    background: linear-gradient(45deg, #f725b8, #f72525);
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(89, 72, 187, 0.6);
+    margin-top: 20px;
+}
+
+/*Movimiento hacia arriba al paar cursor | Btn Reiniciar*/
+.play-again-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.6);
+}
+
+/*Ocultamos números intentados, btn reiniciar y número correcto*/
+.hidden{
+    display: none;
+}
+
+/*Container de info juego finalizado*/
+.game-over-info{
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff5f5;
+    border-radius: 15px;
+    border: 2px solid #fed7d7;
+}
+
+/*Texto número correcto*/
+.game-over-info p{
+    color: #4cc9f0;
+    font-size: 1.2em;
+}
+
+/*Número*/
+.correct-number{
+    font-size: 2em;
+    color: #e53e3e;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/*Pantallas móviles*/
+@media (max-width: 600px){
+    body{
+        background: url('/JuegoNumeroMagic/assets/img/diggieMovil.jpg');
+        background-size: cover;
+    }
+
+    .game-container{
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .title{
+        font-size: 2em;
+    }
+
+    .game-info{
+        grid-template-columns: 1fr;
+    }
+
+    .number-input{
+        width: 100%;
+        max-width: 250px;
+    }
+}
+

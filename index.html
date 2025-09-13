@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Número Magic - Game</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!--Encabezado-->
+        <header>
+            <h1 id="title">Número Mágico</h1>
+            <p id="subtitle">¡Adivina el número entre 1 y 100!</p>
+        </header>
+
+        <!--De aquí en adelante: id para javascript y class para css-->
+        <!--Contenido principal-->
+        <main class="principal">
+            <!--Intentos actuales y restantes-->
+            <div class="game-info">
+                <div class="info-card">
+                    <p class="info-label">Intentos restantes</p>
+                    <p id="remaining-attempts" class="info-value" >10</p>
+                </div>
+                
+                <div class="info-card">
+                    <p class="info-label">Intentos actuales</p>
+                    <p id="current-attempt" class="info-value">1</p>
+                </div>
+            </div>
+            
+            <!--Ingresar número y Btn enviar-->
+            <div class="input-section">
+                <input type="number" id="number-input" class="number-input" min="1" max="100" placeholder="Escribe el número" autocomplete="off">
+                <br>
+                <button id="submit-btn" class="submit-btn">Enviar</button>
+            </div>
+        </main>
+
+        <!--Pie de pagina oculto hasta iniciar juego-->
+        <footer>
+            <div id="feedback"  class="feedback">
+                <p>¡Ingresa el número para comenzar!</p>
+            </div>
+
+            <!--Números intentados | Js genera la lista-->
+            <div id="attempts-history" class="attempts-history hidden">
+                <p class="attempts-title">Números intentados: </p>
+                <div id="attempts-list" class="attempts-list"></div>
+            </div>
+
+            <!--Btn de reiniciar juego-->
+            <div id="game-over-section" class="hidden">
+                <button id="play-again-btn" class="play-again-btn"> Jugar de Nuevo </button>
+            </div>
+
+            <!--Revelación de número secreto tras perder-->
+            <div id="game-over-info" class="game-over-info hidden">
+                <p>El número correcto era: </p>
+                <div id="correct-number" class="correct-number"></div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="./js/logica.js"></script>
+</body>
+</html>
